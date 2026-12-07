@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HolyCity Studios — Des histoires qui font du bien</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#120D16;
+  --noir-2:#1B141F;
+  --noir-3:#251B2B;
+  --ivoire:#F2EDE4;
+  --ivoire-60:rgba(242,237,228,.6);
+  --ivoire-35:rgba(242,237,228,.35);
+  --or:#E8B54D;
+  --or-fonce:#B8862E;
+  --rouge:#E43D5F;
+  --violet:#7B4FD0;
+  --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--noir);
+  color:var(--ivoire);
+  font-family:'Outfit',sans-serif;
+  overflow-x:hidden;
+}
+::selection{background:var(--or);color:var(--noir)}
+
+/* ---------- NAVBAR ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 5vw;
+  background:linear-gradient(180deg,rgba(18,13,22,.95),rgba(18,13,22,0));
+  transition:background .3s;
+}
+header.scrolled{background:rgba(18,13,22,.96);box-shadow:0 2px 30px rgba(0,0,0,.5)}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer}
+.halo{
+  width:42px;height:42px;position:relative;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='42' r='18' fill='%23E8B54D' opacity='.3'/%3E%3Cg stroke='%23E8B54D' stroke-width='3.4' stroke-linecap='round' opacity='.75'%3E%3Cline x1='50' y1='60' x2='94.4' y2='48.1'/%3E %3Cline x1='50' y1='60' x2='87.7' y2='33.6'/%3E %3Cline x1='50' y1='60' x2='76.4' y2='22.3'/%3E %3Cline x1='50' y1='60' x2='61.9' y2='15.6'/%3E %3Cline x1='50' y1='60' x2='50' y2='14'/%3E %3Cline x1='50' y1='60' x2='38.1' y2='15.6'/%3E %3Cline x1='50' y1='60' x2='23.6' y2='22.3'/%3E %3Cline x1='50' y1='60' x2='12.3' y2='33.6'/%3E %3Cline x1='50' y1='60' x2='5.6' y2='48.1'/%3E%3C/g%3E%3Cpolygon points='50,26 78,66 22,66' fill='%2315101b' stroke='%23E8B54D' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  filter:drop-shadow(0 0 12px rgba(232,181,77,.5));
+}
+.lg-sub{font-size:.52rem;letter-spacing:.4em;color:var(--ivoire-60);font-weight:600;margin-top:1px}
+.logo h1{
+  font-family:'Marcellus',serif;font-size:1.45rem;letter-spacing:.06em;font-weight:400;
+}
+.logo h1 span{color:var(--or)}
+nav{display:flex;gap:28px;align-items:center}
+nav a{
+  color:var(--ivoire-60);text-decoration:none;font-size:.92rem;font-weight:500;
+  transition:color .2s;position:relative;
+}
+nav a:hover,nav a.active{color:var(--ivoire)}
+nav a.active::after{
+  content:"";position:absolute;bottom:-6px;left:0;right:0;height:2px;
+  background:var(--or);border-radius:2px;
+}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.btn-vip{
+  background:linear-gradient(135deg,var(--or),var(--or-fonce));
+  color:var(--noir);font-weight:700;font-size:.85rem;
+  padding:9px 18px;border-radius:999px;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;letter-spacing:.02em;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-vip:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(232,181,77,.4)}
+.search-btn{
+  background:rgba(242,237,228,.08);border:1px solid rgba(242,237,228,.15);
+  color:var(--ivoire);width:38px;height:38px;border-radius:50%;cursor:pointer;
+  display:grid;place-items:center;font-size:1rem;transition:background .2s;
+}
+.search-btn:hover{background:rgba(242,237,228,.15)}
+@media(max-width:820px){nav{display:none}}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:88vh;display:grid;grid-template-columns:1fr auto;
+  align-items:center;gap:5vw;
+  padding:120px 5vw 60px;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(ellipse 60% 50% at 75% 40%,rgba(123,79,208,.28),transparent 65%),
+    radial-gradient(ellipse 50% 60% at 20% 80%,rgba(228,61,95,.14),transparent 60%),
+    var(--noir);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--or);font-size:.8rem;font-weight:600;letter-spacing:.22em;
+  text-transform:uppercase;margin-bottom:18px;
+}
+.hero-eyebrow::before{content:"";width:26px;height:1px;background:var(--or)}
+.hero h2{
+  font-family:'Marcellus',serif;font-weight:400;
+  font-size:clamp(2.4rem,5.2vw,4.4rem);line-height:1.08;
+  margin-bottom:20px;max-width:12ch;
+}
+.hero h2 em{font-style:normal;color:var(--or)}
+.hero p.pitch{
+  color:var(--ivoire-60);font-size:1.05rem;line-height:1.6;max-width:46ch;margin-bottom:14px;
+}
+.hero-meta{
+  display:flex;gap:14px;align-items:center;margin-bottom:28px;flex-wrap:wrap;
+}
+.tag{
+  font-size:.78rem;font-weight:600;padding:5px 12px;border-radius:999px;
+  border:1px solid rgba(242,237,228,.2);color:var(--ivoire-60);
+}
+.tag.hot{border-color:var(--rouge);color:var(--rouge)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn-play{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--ivoire);color:var(--noir);
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:1rem;
+  padding:14px 30px;border-radius:999px;border:none;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-play:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(242,237,228,.25)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:10px;
+  background:transparent;color:var(--ivoire);
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:1rem;
+  padding:14px 26px;border-radius:999px;border:1px solid rgba(242,237,228,.3);cursor:pointer;
+  transition:border-color .2s,background .2s;
+}
+.btn-ghost:hover{border-color:var(--ivoire);background:rgba(242,237,228,.06)}
+
+/* Phone mockup with halo signature */
+.hero-visual{position:relative;display:grid;place-items:center;padding:30px}
+.halo-ring{
+  position:absolute;width:420px;height:420px;border-radius:50%;
+  border:1.5px solid rgba(232,181,77,.5);
+  box-shadow:0 0 60px rgba(232,181,77,.25),inset 0 0 60px rgba(232,181,77,.08);
+  animation:pulse 4s ease-in-out infinite;
+}
+.halo-ring.r2{width:520px;height:520px;border-color:rgba(232,181,77,.18);animation-delay:1s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.03);opacity:.7}}
+@media(prefers-reduced-motion:reduce){.halo-ring{animation:none}}
+.phone{
+  width:240px;aspect-ratio:9/19;border-radius:32px;
+  background:linear-gradient(160deg,#3d2260 0%,#1c0f2e 40%,#4a1230 100%);
+  border:6px solid #000;position:relative;overflow:hidden;
+  box-shadow:0 30px 80px rgba(0,0,0,.7);
+  cursor:pointer;transition:transform .3s;
+}
+.phone:hover{transform:scale(1.02) rotate(.5deg)}
+.phone::before{
+  content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  width:70px;height:18px;background:#000;border-radius:999px;z-index:3;
+}
+.phone-content{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+  padding:22px 16px;
+  background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.85));
+}
+.phone-title{font-family:'Marcellus',serif;font-size:1.15rem;line-height:1.2;margin-bottom:6px}
+.phone-ep{font-size:.72rem;color:var(--or);font-weight:600;margin-bottom:10px}
+.phone-bar{height:3px;background:rgba(255,255,255,.25);border-radius:2px;overflow:hidden}
+.phone-bar i{display:block;height:100%;width:64%;background:var(--or)}
+.phone-heart{
+  position:absolute;right:14px;bottom:110px;display:flex;flex-direction:column;gap:16px;
+  font-size:1.3rem;text-align:center;
+}
+.phone-heart small{display:block;font-size:.6rem;color:var(--ivoire-60);margin-top:2px}
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:110px}
+  .hero-visual{order:-1;padding:10px}
+  .halo-ring{width:300px;height:300px}
+  .halo-ring.r2{width:370px;height:370px}
+  .phone{width:180px}
+}
+
+/* ---------- SECTIONS ---------- */
+section.row{padding:34px 0 10px}
+.row-head{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:0 5vw;margin-bottom:18px;
+}
+.row-head h3{
+  font-family:'Marcellus',serif;font-weight:400;font-size:1.5rem;letter-spacing:.02em;
+}
+.row-head h3 span{color:var(--or)}
+.row-head a{color:var(--ivoire-35);font-size:.85rem;text-decoration:none;font-weight:500}
+.row-head a:hover{color:var(--or)}
+.scroller{
+  display:flex;gap:16px;overflow-x:auto;padding:6px 5vw 24px;
+  scroll-snap-type:x mandatory;scrollbar-width:none;
+}
+.scroller::-webkit-scrollbar{display:none}
+
+/* Poster cards (9:16) */
+.card{
+  flex:0 0 158px;scroll-snap-align:start;cursor:pointer;
+  transition:transform .25s;
+}
+.card:hover{transform:translateY(-6px)}
+.poster{
+  width:158px;aspect-ratio:9/14;border-radius:var(--radius);
+  position:relative;overflow:hidden;margin-bottom:10px;
+  box-shadow:0 10px 30px rgba(0,0,0,.45);
+}
+.poster::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.78));
+}
+.poster .p-title{
+  position:absolute;bottom:12px;left:12px;right:12px;z-index:2;
+  font-family:'Marcellus',serif;font-size:.95rem;line-height:1.2;
+  text-shadow:0 2px 8px rgba(0,0,0,.8);
+}
+.poster .badge{
+  position:absolute;top:10px;left:10px;z-index:2;
+  font-size:.62rem;font-weight:700;letter-spacing:.05em;
+  padding:4px 9px;border-radius:6px;text-transform:uppercase;
+}
+.badge.new{background:var(--rouge);color:#fff}
+.badge.vip{background:linear-gradient(135deg,var(--or),var(--or-fonce));color:var(--noir)}
+.badge.free{background:rgba(255,255,255,.16);backdrop-filter:blur(4px);color:#fff}
+.card .c-meta{font-size:.76rem;color:var(--ivoire-35);display:flex;gap:8px;align-items:center}
+.card .c-meta b{color:var(--or);font-weight:600}
+.play-ico{
+  position:absolute;inset:0;display:grid;place-items:center;z-index:3;
+  opacity:0;transition:opacity .25s;
+}
+.card:hover .play-ico{opacity:1}
+.play-ico span{
+  width:48px;height:48px;border-radius:50%;background:rgba(232,181,77,.92);
+  display:grid;place-items:center;color:var(--noir);font-size:1.1rem;
+  box-shadow:0 0 30px rgba(232,181,77,.6);
+}
+
+/* Continue watching */
+.cw-card{flex:0 0 280px}
+.cw-card .poster{width:280px;aspect-ratio:16/10}
+.cw-card .poster::after{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.85))}
+.cw-prog{
+  position:absolute;bottom:0;left:0;right:0;height:4px;
+  background:rgba(255,255,255,.2);z-index:3;
+}
+.cw-prog i{display:block;height:100%;background:var(--or)}
+.cw-card .p-title{bottom:22px}
+.cw-ep{position:absolute;bottom:8px;left:12px;z-index:2;font-size:.7rem;color:var(--ivoire-60)}
+
+/* Top 10 */
+.top-card{flex:0 0 210px;display:flex;align-items:flex-end}
+.top-num{
+  font-family:'Marcellus',serif;font-size:6.5rem;line-height:.75;
+  color:transparent;-webkit-text-stroke:2px var(--or);
+  margin-right:-22px;z-index:1;position:relative;
+}
+.top-card .poster{width:140px;z-index:2}
+
+/* Genres */
+.genres{display:flex;gap:12px;overflow-x:auto;padding:6px 5vw 20px;scrollbar-width:none}
+.genres::-webkit-scrollbar{display:none}
+.genre{
+  flex:0 0 auto;padding:10px 22px;border-radius:999px;
+  border:1px solid rgba(242,237,228,.18);color:var(--ivoire-60);
+  font-size:.9rem;font-weight:500;cursor:pointer;transition:all .2s;
+  background:transparent;font-family:'Outfit',sans-serif;
+}
+.genre:hover{border-color:var(--or);color:var(--or)}
+.genre.on{background:var(--or);border-color:var(--or);color:var(--noir);font-weight:700}
+
+/* Bannière VIP */
+.vip-banner{
+  margin:50px 5vw;border-radius:22px;padding:44px 5vw;
+  background:
+    radial-gradient(ellipse 40% 90% at 85% 50%,rgba(232,181,77,.22),transparent 70%),
+    linear-gradient(135deg,#241730,#1B141F);
+  border:1px solid rgba(232,181,77,.25);
+  display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;
+}
+.vip-banner h4{font-family:'Marcellus',serif;font-weight:400;font-size:1.7rem;margin-bottom:8px}
+.vip-banner h4 span{color:var(--or)}
+.vip-banner p{color:var(--ivoire-60);max-width:52ch}
+
+/* Footer */
+footer{
+  margin-top:60px;padding:44px 5vw 30px;border-top:1px solid rgba(242,237,228,.1);
+  display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;
+  color:var(--ivoire-35);font-size:.85rem;
+}
+footer .f-logo{font-family:'Marcellus',serif;font-size:1.2rem;color:var(--ivoire);margin-bottom:8px}
+footer a{color:var(--ivoire-35);text-decoration:none;display:block;margin-bottom:8px}
+footer a:hover{color:var(--or)}
+footer h5{color:var(--ivoire-60);font-size:.8rem;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;font-weight:600}
+
+/* ---------- PLAYER MODAL ---------- */
+.player-overlay{
+  position:fixed;inset:0;z-index:200;background:rgba(10,7,13,.94);
+  backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;gap:34px;padding:20px;
+}
+.player-overlay.open{display:flex}
+.player{
+  width:min(340px,80vw);aspect-ratio:9/17;border-radius:26px;overflow:hidden;
+  position:relative;box-shadow:0 40px 100px rgba(0,0,0,.8);
+  background:linear-gradient(160deg,#3d2260,#1c0f2e 45%,#4a1230);
+}
+.player .p-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  padding:20px;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 25%,transparent 60%,rgba(0,0,0,.85));
+}
+.player .pt{font-family:'Marcellus',serif;font-size:1.2rem}
+.player .pe{color:var(--or);font-size:.8rem;font-weight:600;margin-top:4px}
+.player-center{
+  position:absolute;inset:0;display:grid;place-items:center;
+}
+.player-center button{
+  width:70px;height:70px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(232,181,77,.94);color:var(--noir);font-size:1.6rem;
+  box-shadow:0 0 40px rgba(232,181,77,.55);
+  transition:transform .2s;
+}
+.player-center button:hover{transform:scale(1.06)}
+.p-bottom .bar{height:4px;background:rgba(255,255,255,.25);border-radius:3px;margin-top:12px;overflow:hidden}
+.p-bottom .bar i{display:block;height:100%;width:35%;background:var(--or)}
+.ep-panel{
+  width:300px;max-height:76vh;overflow-y:auto;
+  background:var(--noir-2);border:1px solid rgba(242,237,228,.1);
+  border-radius:18px;padding:22px;
+}
+.ep-panel h4{font-family:'Marcellus',serif;font-weight:400;font-size:1.15rem;margin-bottom:4px}
+.ep-panel .sub{color:var(--ivoire-35);font-size:.8rem;margin-bottom:16px}
+.ep-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ep-btn{
+  aspect-ratio:1;border-radius:10px;border:1px solid rgba(242,237,228,.12);
+  background:var(--noir-3);color:var(--ivoire-60);font-family:'Outfit',sans-serif;
+  font-weight:600;font-size:.85rem;cursor:pointer;transition:all .15s;position:relative;
+}
+.ep-btn:hover{border-color:var(--or);color:var(--or)}
+.ep-btn.cur{background:var(--or);color:var(--noir);border-color:var(--or)}
+.ep-btn.lock::after{content:"";position:absolute;top:-4px;right:-3px;width:10px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E8B54D' stroke-width='2.6'%3E%3Crect x='5' y='10.5' width='14' height='9.5' rx='2'/%3E%3Cpath d='M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5'/%3E%3C/svg%3E") center/contain no-repeat}
+.close-player{
+  position:absolute;top:26px;right:30px;width:44px;height:44px;border-radius:50%;
+  background:rgba(242,237,228,.1);border:1px solid rgba(242,237,228,.2);
+  color:var(--ivoire);font-size:1.1rem;cursor:pointer;
+}
+.close-player:hover{background:rgba(242,237,228,.2)}
+@media(max-width:760px){
+  .player-overlay{flex-direction:column;overflow-y:auto;padding-top:80px}
+  .ep-panel{width:min(340px,80vw)}
+}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);
+  background:var(--noir-3);border:1px solid rgba(232,181,77,.4);color:var(--ivoire);
+  padding:12px 22px;border-radius:999px;font-size:.9rem;z-index:300;
+  transition:transform .35s;box-shadow:0 10px 40px rgba(0,0,0,.6);
+}
+.toast.show{transform:translate(-50%,0)}
+
+button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+/* Icônes */
+.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-0.18em;flex:0 0 auto}
+.icf{fill:currentColor;stroke:none}
+
+.phone-heart .ic{width:19px;height:19px;stroke:#fff}
+.btn-play .ic{width:15px;height:15px}
+.play-ico span .ic,.player-center button .ic{width:19px;height:19px}
+</style>
+</head>
+<body>
+
+<header id="topbar">
+  <div class="logo" onclick="scrollTo({top:0,behavior:'smooth'})">
+    <div class="halo" aria-hidden="true"></div>
+    <div><h1>Holy<span>City</span></h1><div class="lg-sub">STUDIOS</div></div>
+  </div>
+  <nav>
+    <a href="#" class="active">Accueil</a>
+    <a href="#tendances">Tendances</a>
+    <a href="#top10">Top 10</a>
+    <a href="#genres">Genres</a>
+    <a href="#nouveautes">Nouveautés</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="search-btn" aria-label="Rechercher" onclick="toast('Recherche — à connecter à ton catalogue')">⌕</button>
+    <button class="btn-vip" onclick="toast('Abonnement VIP — écran à venir')">Devenir VIP</button>
+    <a href="app.html" class="btn-vip" style="text-decoration:none;background:transparent;border:1px solid var(--or);color:var(--or)">Ouvrir l'app</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div>
+    <div class="hero-eyebrow">Série de la semaine</div>
+    <h2>La Mariée qui <em>voyait</em> l'Avenir</h2>
+    <p class="pitch">Depuis l'enfance, Clara rêve de scènes qui finissent toujours par arriver. La veille de son mariage, elle voit un drame frapper l'homme qu'elle aime… Elle a 7 jours pour changer le futur. 72 épisodes d'une minute. Impossible de s'arrêter.</p>
+    <div class="hero-meta">
+      <span class="tag hot">N°1 cette semaine</span>
+      <span class="tag">72 épisodes</span>
+      <span class="tag">Romance · Visions</span>
+      <span class="tag">Ép. 1–10 gratuits</span>
+    </div>
+    <div class="hero-cta">
+      <button class="btn-play" onclick="openPlayer('La Mariée qui voyait l\'Avenir', 72)"><svg class='ic icf' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.3v13.4L19.3 12z'/></svg> Regarder — Ép. 1</button>
+      <button class="btn-ghost" onclick="toast('Ajouté à Ma liste')">+ Ma liste</button>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="halo-ring"></div>
+    <div class="halo-ring r2"></div>
+    <div class="phone" onclick="openPlayer('La Mariée qui voyait l\'Avenir', 72)">
+      <div class="phone-heart">
+        <div><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 19.3C7.2 15.5 4.8 12.7 4.8 9.8 4.8 7.6 6.4 6.2 8.3 6.2c1.4 0 2.8.8 3.7 2.1.9-1.3 2.3-2.1 3.7-2.1 1.9 0 3.5 1.4 3.5 3.6 0 2.9-2.4 5.7-7.2 9.5z'/></svg><small>128k</small></div>
+        <div><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 5.5h14c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-8.2L7 19.2v-3.7H5c-.8 0-1.5-.7-1.5-1.5V7c0-.8.7-1.5 1.5-1.5z'/></svg><small>4,2k</small></div>
+        <div><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5h10V20l-5-3.6L7 20z'/></svg><small>36k</small></div>
+      </div>
+      <div class="phone-content">
+        <div class="phone-title">La Mariée qui voyait l'Avenir</div>
+        <div class="phone-ep">ÉPISODE 12 / 72</div>
+        <div class="phone-bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GENRES -->
+<section class="row" id="genres">
+  <div class="genres" id="genreBar"></div>
+</section>
+
+<!-- CONTINUER -->
+<section class="row">
+  <div class="row-head"><h3>Reprendre <span>la lecture</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowContinue"></div>
+</section>
+
+<!-- TENDANCES -->
+<section class="row" id="tendances">
+  <div class="row-head"><h3>Tendances <span>du moment</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowTrend"></div>
+</section>
+
+<!-- TOP 10 -->
+<section class="row" id="top10">
+  <div class="row-head"><h3>Top 10 <span>HolyCity</span></h3><a href="#">Cette semaine</a></div>
+  <div class="scroller" id="rowTop"></div>
+</section>
+
+<!-- VIP -->
+<section class="vip-banner">
+  <div>
+    <h4>Passez <span>VIP</span>, débloquez tout.</h4>
+    <p>Tous les épisodes sans attente, sans publicité, en avant-première. Des histoires positives, sans contenu choquant. Annulable à tout moment.</p>
+  </div>
+  <button class="btn-vip" style="padding:14px 30px;font-size:1rem" onclick="toast('Écran d\'abonnement — à connecter à ton système de paiement')">Essai 7 jours</button>
+</section>
+
+<!-- NOUVEAUTÉS -->
+<section class="row" id="nouveautes">
+  <div class="row-head"><h3>Nouveautés <span>exclusives</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowNew"></div>
+</section>
+
+<!-- ROMANCE -->
+<section class="row">
+  <div class="row-head"><h3>Histoires <span>d'amour</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowRomance"></div>
+</section>
+
+<!-- NOËL -->
+<section class="row">
+  <div class="row-head"><h3>Magie <span>de Noël</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowNoel"></div>
+</section>
+
+<!-- CONTES -->
+<section class="row">
+  <div class="row-head"><h3>Contes <span>&amp; féérie</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowContes"></div>
+</section>
+
+<!-- ARCHÉOLOGIE -->
+<section class="row">
+  <div class="row-head"><h3>Découvertes <span>&amp; archéologie</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowArcheo"></div>
+</section>
+
+<!-- BIBLIQUE -->
+<section class="row">
+  <div class="row-head"><h3>Histoires <span>bibliques</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowBiblique"></div>
+</section>
+
+<!-- ENFANTS -->
+<section class="row">
+  <div class="row-head"><h3>Holy<span>Kids</span></h3><a href="#">Tout voir →</a></div>
+  <div class="scroller" id="rowEnfants"></div>
+</section>
+
+<!-- MANIFESTE -->
+<section class="vip-banner" style="flex-direction:column;align-items:flex-start;text-align:left">
+  <div style="max-width:62ch">
+    <div class="hero-eyebrow" style="margin-bottom:14px">Notre raison d'être</div>
+    <h4 style="font-size:1.9rem;line-height:1.25;margin-bottom:16px">Des histoires qui mènent <span>à la vie.</span></h4>
+    <p style="margin-bottom:12px">Chaque histoire que vous regardez laisse une trace en vous. Nous croyons que les récits peuvent nourrir l'esprit au lieu de le vider — semer l'espérance, la vérité, le pardon et l'amour fidèle, une minute à la fois.</p>
+    <p style="margin-bottom:18px">C'est notre promesse : vous tenir en haleine, et vous laisser meilleur qu'avant.</p>
+    <p style="font-family:'Marcellus',serif;font-size:1.15rem;color:var(--or)">« Vous connaîtrez la vérité, et la vérité vous affranchira. »</p>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="f-logo">Holy<span style="color:var(--or)">City</span> <span style="font-size:.72rem;letter-spacing:.3em;color:var(--ivoire-60)">STUDIOS</span></div>
+    <p style="max-width:34ch;line-height:1.6">Des histoires qui font du bien et qui mènent à la vie : amour, destin, visions, mystères.</p>
+  </div>
+  <div>
+    <h5>Découvrir</h5>
+    <a href="#tendances">Tendances</a><a href="#top10">Top 10</a><a href="#nouveautes">Nouveautés</a>
+  </div>
+  <div>
+    <h5>Compte</h5>
+    <a href="#">Ma liste</a><a href="#">Abonnement VIP</a><a href="#">Historique</a>
+  </div>
+  <div>
+    <h5>À propos</h5>
+    <a href="#">Conditions d'utilisation</a><a href="#">Confidentialité</a><a href="#">Contact</a>
+  </div>
+</footer>
+
+<!-- PLAYER -->
+<div class="player-overlay" id="playerOverlay" role="dialog" aria-modal="true">
+  <button class="close-player" onclick="closePlayer()" aria-label="Fermer">✕</button>
+  <div class="player">
+    <div class="player-center"><button aria-label="Lecture" onclick="toast('Ici se lancera ta vidéo (format vertical 9:16)')"><svg class='ic icf' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.3v13.4L19.3 12z'/></svg></button></div>
+    <div class="p-overlay">
+      <div><div class="pt" id="plTitle">Titre</div><div class="pe" id="plEp">ÉPISODE 1</div></div>
+      <div class="p-bottom">
+        <div style="font-size:.8rem;color:var(--ivoire-60)">Glissez vers le haut pour l'épisode suivant</div>
+        <div class="bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+  <div class="ep-panel">
+    <h4 id="plTitle2">Titre</h4>
+    <div class="sub" id="plCount">80 épisodes · Ép. 1–10 gratuits</div>
+    <div class="ep-grid" id="epGrid"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- DONNÉES DE DÉMO (à remplacer par ton catalogue) ---------- */
+const G = [
+  ["#3d2260","#1c0f2e","#4a1230"],["#0f2e3d","#122060","#123a4a"],
+  ["#4a1230","#601c3a","#2e0f1c"],["#2e3d0f","#1c6034","#0f4a2a"],
+  ["#3d300f","#60481c","#4a380f"],["#30103d","#4a1c60","#2a0f4a"],
+  ["#3d0f16","#601c22","#4a0f18"],["#103d3a","#1c6055","#0f4a42"]
+];
+const grad = i => `linear-gradient(160deg,${G[i%G.length][0]},${G[i%G.length][1]} 45%,${G[i%G.length][2]})`;
+
+/* ---------- Couvertures illustrées par genre ---------- */
+const MOTIFS={
+ heart:"<path d='M90,142 C56,114 50,86 70,75 C84,67 90,80 90,90 C90,80 96,67 110,75 C130,86 124,114 90,142 Z'/>",
+ eye:"<ellipse cx='90' cy='105' rx='42' ry='23'/><circle cx='90' cy='105' r='11'/><line x1='90' y1='68' x2='90' y2='56'/><line x1='58' y1='78' x2='50' y2='68'/><line x1='122' y1='78' x2='130' y2='68'/>",
+ hourglass:"<path d='M66,72 H114 M66,138 H114 M70,72 C70,96 110,96 110,72 M70,138 C70,114 110,114 110,138 M90,100 V110'/>",
+ refresh:"<path d='M120,105 A30,30 0 1 1 111,84'/><polyline points='113,70 113,86 97,86'/>",
+ moon:"<path d='M101,72 A34,34 0 1 0 101,140 A27,27 0 1 1 101,72 Z'/><circle cx='117' cy='84' r='3'/><circle cx='126' cy='102' r='2'/>",
+ tree:"<path d='M90,62 L109,92 H99 L117,120 H104 L121,146 H59 L76,120 H63 L81,92 H71 Z M86,146 h8 v12 h-8 Z'/>",
+ castle:"<path d='M58,142 V98 h7 v-9 h7 v9 h8 v9 h10 v-26 h-4 v-9 h7 l2,-9 2,9 h7 v9 h-4 v26 h10 v-9 h8 v-9 h7 v9 h7 v44 Z'/>",
+ crown:"<path d='M60,132 L58,96 77,112 90,84 103,112 122,96 120,132 Z M66,142 H114'/>",
+ pyramid:"<path d='M90,68 L132,142 H48 Z M90,68 L104,142'/><circle cx='130' cy='76' r='9'/>",
+ sun:"<circle cx='90' cy='102' r='23'/><g stroke-linecap='round'><line x1='90' y1='66' x2='90' y2='56'/><line x1='90' y1='138' x2='90' y2='148'/><line x1='54' y1='102' x2='44' y2='102'/><line x1='126' y1='102' x2='136' y2='102'/><line x1='65' y1='77' x2='58' y2='70'/><line x1='115' y1='77' x2='122' y2='70'/><line x1='65' y1='127' x2='58' y2='134'/><line x1='115' y1='127' x2='122' y2='134'/></g>",
+ dove:"<path d='M66,112 C76,96 94,92 112,98 C104,86 92,82 80,86 C86,76 100,74 112,80 C128,88 130,104 120,116 C106,130 82,128 66,112 Z M112,98 L132,94'/>",
+ flame:"<path d='M90,66 C72,92 70,112 90,132 C110,112 108,92 90,66 Z M90,96 C84,106 84,114 90,122 C96,114 96,106 90,96 Z'/>",
+ scroll:"<path d='M66,78 H114 A8,8 0 0 1 114,94 M66,78 A8,8 0 0 0 66,94 H106 V132 A8,8 0 0 0 114,140 H74 A8,8 0 0 1 66,132 Z'/><line x1='78' y1='106' x2='100' y2='106'/><line x1='78' y1='118' x2='100' y2='118'/>",
+ star:"<path d='M90,70 L98,94 123,94 103,109 111,133 90,118 69,133 77,109 57,94 82,94 Z'/>"
+};
+function motifFor(g){
+ g=(g||"").toLowerCase();
+ if(g.includes("romance")||g.includes("amour"))return"heart";
+ if(g.includes("vision")||g.includes("révélation")||g.includes("revelation"))return"eye";
+ if(g.includes("destin"))return"hourglass";
+ if(g.includes("seconde"))return"refresh";
+ if(g.includes("mystère")||g.includes("mystere"))return"moon";
+ if(g.includes("noël")||g.includes("noel"))return"tree";
+ if(g.includes("féérie")||g.includes("feerie")||g.includes("conte"))return"castle";
+ if(g.includes("biblique")||g.includes("prophète"))return"crown";
+ if(g.includes("parabole"))return"scroll";
+ if(g.includes("arché")||g.includes("arche"))return"pyramid";
+ if(g.includes("kids")||g.includes("enfant"))return"sun";
+ if(g.includes("ange")||g.includes("prière")||g.includes("priere")||g.includes("spirituel"))return"dove";
+ if(g.includes("soul"))return"flame";
+ return"star";
+}
+const COVER_RAYS=(()=>{let s="";for(let a=20;a<=160;a+=14){const r=a*Math.PI/180;s+=`<line x1='90' y1='290' x2='${(90+240*Math.cos(r)).toFixed(1)}' y2='${(290-240*Math.sin(r)).toFixed(1)}'/>`}return s})();
+const HORIZONS={
+ mountains:"<path d='M0,280 V254 L28,220 52,248 88,210 120,250 150,224 180,250 V280 Z' fill='#0d0912'/>",
+ city:"<path d='M0,280 V250 h16 v-18 h12 v10 h14 v-28 h12 v16 h16 v-10 h14 v-16 h12 v22 h14 v-12 h16 v16 h14 v-8 h14 v10 h12 v18 h14 V280 Z' fill='#0d0912'/>",
+ dunes:"<path d='M0,280 V248 Q40,226 90,244 T180,238 V280 Z' fill='#0d0912'/>",
+ hills:"<path d='M0,280 V254 Q50,232 96,250 T180,246 V280 Z' fill='#0d0912'/>",
+ castle:"<path d='M0,280 V252 h14 v-26 h5 v8 h5 v-8 h5 v8 h5 v-8 h5 v26 h14 v-14 h6 l6,-24 6,24 h6 v14 h14 v-40 h5 v8 h5 v-8 h5 v8 h5 v-8 h5 v40 h14 v-10 h6 l5,-18 5,18 h6 v10 H180 V280 Z' fill='#0d0912'/>",
+ pyramids:"<path d='M0,280 V264 H20 L74,196 128,264 H134 L158,228 180,252 V280 Z' fill='#0d0912'/>",
+ pines:(()=>{let p="M0,280 V258";for(let x=0;x<=168;x+=28){p+=` L${x+8},${224+((x/28)%2)*10} L${x+22},258`}p+=" L180,258 V280 Z";return `<path d='${p}' fill='#0d0912'/>`})()
+};
+function horizonFor(g){
+ if(g.includes("noël")||g.includes("noel"))return"pines";
+ if(g.includes("féérie")||g.includes("feerie")||g.includes("conte"))return"castle";
+ if(g.includes("mystère")||g.includes("mystere"))return"city";
+ if(g.includes("arché")||g.includes("arche"))return"pyramids";
+ if(g.includes("biblique")||g.includes("parabole")||g.includes("prophète")||g.includes("prière")||g.includes("priere")||g.includes("ange"))return"dunes";
+ if(g.includes("romance")||g.includes("amour")||g.includes("kids")||g.includes("enfant")||g.includes("soul"))return"hills";
+ return"mountains";
+}
+const FIG=(x,y,s,o)=>`<g transform='translate(${x},${y}) scale(${s})' fill='#0b0810' opacity='${o||1}'><circle cx='0' cy='-27' r='5.5'/><path d='M-8,10 C-8,-10 -4,-19 0,-19 C4,-19 8,-10 8,10 Z'/></g>`;
+function sceneFor(key,c){
+ switch(key){
+  case"hills":return{pre:`<circle cx='90' cy='118' r='28' fill='#E8B54D' opacity='.9'/><path d='M0,280 V238 Q60,212 110,234 T180,228 V280 Z' fill='#0d0912' opacity='.45'/><g stroke='#0b0810' stroke-width='2' fill='none' opacity='.8' stroke-linecap='round'><path d='M40,86 q7,-7 14,0'/><path d='M60,96 q6,-6 12,0'/></g>`,
+   post:FIG(80,250,1.05)+FIG(94,251,.95)};
+  case"pines":return{pre:"",post:`<path d='M118,262 v-15 l14,-10 14,10 v15 Z' fill='#0b0810'/><rect x='128' y='253' width='7' height='8' fill='#E8B54D'/>`};
+  case"castle":return{pre:`<circle cx='126' cy='60' r='19' fill='#F2EDE4' opacity='.92'/>`,post:""};
+  case"city":return{pre:`<circle cx='124' cy='56' r='16' fill='#F2EDE4' opacity='.95'/><circle cx='131' cy='50' r='15' fill='${c[0]}'/>`,
+   post:`<g fill='#E8B54D' opacity='.85'><rect x='22' y='238' width='3' height='4'/><rect x='48' y='228' width='3' height='4'/><rect x='76' y='244' width='3' height='4'/><rect x='104' y='232' width='3' height='4'/><rect x='136' y='240' width='3' height='4'/><rect x='158' y='248' width='3' height='4'/></g>`};
+  case"dunes":return{pre:`<circle cx='64' cy='112' r='30' fill='#E8B54D' opacity='.9'/>`,
+   post:`<line x1='133' y1='212' x2='133' y2='250' stroke='#0b0810' stroke-width='2.6' stroke-linecap='round'/>`+FIG(122,246,1.15)};
+  case"pyramids":return{pre:`<circle cx='46' cy='92' r='22' fill='#E8B54D' opacity='.9'/>`,post:FIG(32,262,.8)};
+  case"kids":return{pre:`<circle cx='54' cy='64' r='20' fill='#E8B54D' opacity='.95'/><g stroke='#0b0810' stroke-width='2' fill='#E8B54D' opacity='.95'><path d='M128,92 l13,17 -13,17 -13,-17 Z'/><path d='M128,126 q-7,10 2,16 q-9,5 -2,13' fill='none'/></g>`,
+   post:FIG(116,254,.8)};
+  case"soul":return{pre:`<circle cx='90' cy='182' r='40' fill='#E8B54D' opacity='.3'/><circle cx='90' cy='182' r='22' fill='#E8B54D' opacity='.35'/>`,post:FIG(90,250,1.15)};
+  default:return{pre:`<path d='M79,0 L101,0 L95,160 L85,160 Z' fill='#E8B54D' opacity='.2'/><circle cx='90' cy='88' r='24' fill='#E8B54D' opacity='.5'/>`,post:FIG(88,202,.85)};
+ }
+}
+function sceneKey(g){
+ if(g.includes("noël")||g.includes("noel"))return"pines";
+ if(g.includes("féérie")||g.includes("feerie")||g.includes("conte"))return"castle";
+ if(g.includes("mystère")||g.includes("mystere"))return"city";
+ if(g.includes("arché")||g.includes("arche"))return"pyramids";
+ if(g.includes("soul"))return"soul";
+ if(g.includes("kids")||g.includes("enfant"))return"kids";
+ if(g.includes("biblique")||g.includes("parabole")||g.includes("prophète")||g.includes("prière")||g.includes("priere")||g.includes("ange"))return"dunes";
+ if(g.includes("romance")||g.includes("amour"))return"hills";
+ return"mountains";
+}
+function cover(g,i,t){
+ const c=G[i%G.length];
+ const gl=(g||"").toLowerCase();
+ const key=sceneKey(gl);
+ const hz=HORIZONS[({soul:"hills",kids:"hills"})[key]||key]||HORIZONS.mountains;
+ const sc=sceneFor(key,c);
+ let sky="";
+ if(key==="pines"){for(let k=0;k<18;k++){sky+=`<circle cx='${(k*47)%176+2}' cy='${(k*61)%200+12}' r='1.6' fill='#FFFFFF' opacity='.85'/>`}}
+ else if(["castle","city","mountains"].includes(key)){for(let k=0;k<12;k++){sky+=`<circle cx='${(k*53)%172+4}' cy='${(k*37)%110+10}' r='1.1' fill='#F2EDE4' opacity='.6'/>`}}
+ const mid=`<g opacity='.5' transform='translate(0,-24) scale(1,0.92)'>${hz}</g>`;
+ const svg=`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 280'>`
+ +`<defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${c[0]}'/><stop offset='0.5' stop-color='${c[1]}'/><stop offset='1' stop-color='${c[2]}'/></linearGradient>`
+ +`<linearGradient id='f' x1='0' y1='1' x2='0' y2='0'><stop offset='0' stop-color='#F2EDE4' stop-opacity='.14'/><stop offset='1' stop-color='#F2EDE4' stop-opacity='0'/></linearGradient>`
+ +`<radialGradient id='v' cx='0.5' cy='0.42' r='0.75'><stop offset='0.55' stop-color='#0b0810' stop-opacity='0'/><stop offset='1' stop-color='#0b0810' stop-opacity='.6'/></radialGradient>`
+ +`<filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.05 0'/></filter></defs>`
+ +`<rect width='180' height='280' fill='url(#s)'/>`
+ +sky+sc.pre+mid
+ +`<rect y='170' width='180' height='70' fill='url(#f)'/>`
+ +hz+sc.post
+ +`<rect width='180' height='280' fill='url(#v)'/>`
+ +`<rect width='180' height='280' filter='url(#n)'/>`
+ +`</svg>`;
+ const enc=svg.replace(/#/g,'%23').replace(/</g,'%3C').replace(/>/g,'%3E').replace(/"/g,'%22').replace(/'/g,'%27').replace(/ /g,'%20');
+ const seed=encodeURIComponent((t||g||"hc").toLowerCase().replace(/[^a-z0-9]+/g,"-"))+"-hc"+(i||0);
+ return `url('https://picsum.photos/seed/${seed}/300/470') center/cover no-repeat, url('data:image/svg+xml,${enc}') center/cover no-repeat, `+grad(i);
+}
+
+
+const trend = [
+  {t:"La Mariée qui voyait l'Avenir",ep:72,b:"new",g:"Visions"},
+  {t:"L'Inconnu de mes Rêves",ep:66,b:"vip",g:"Romance"},
+  {t:"Retour en 2016 : Ma Seconde Chance",ep:88,b:"free",g:"Destin"},
+  {t:"Le Jour où j'ai vu ma Vie entière",ep:60,b:"new",g:"Révélation"},
+  {t:"Un Amour écrit dans les Étoiles",ep:74,b:"vip",g:"Romance"},
+  {t:"Les Signes ne mentent jamais",ep:70,b:"free",g:"Destin"},
+  {t:"7 Jours pour le sauver",ep:64,b:"new",g:"Visions"},
+  {t:"Mon Ange Gardien s'appelle Louis",ep:78,b:"vip",g:"Mystère"}
+];
+const news = [
+  {t:"Elle rêvait de lui avant de le rencontrer",ep:68,b:"new",g:"Romance"},
+  {t:"La Lettre venue du Futur",ep:62,b:"new",g:"Révélation"},
+  {t:"Le Café où le Temps s'arrête",ep:70,b:"new",g:"Mystère"},
+  {t:"Deux Vies, un seul Destin",ep:82,b:"vip",g:"Destin"},
+  {t:"Le Miroir des Souvenirs",ep:58,b:"new",g:"Mystère"},
+  {t:"Réveillée dans une autre Vie",ep:76,b:"free",g:"Seconde chance"},
+  {t:"La Prémonition",ep:66,b:"new",g:"Visions"}
+];
+const romance = [
+  {t:"Promesse sous les Étoiles",ep:60,b:"vip",g:"Romance"},
+  {t:"Un Été pour t'aimer",ep:56,b:"free",g:"Romance"},
+  {t:"Lettres à mon Futur Époux",ep:68,b:"new",g:"Romance"},
+  {t:"Attendre le Bon",ep:72,b:"vip",g:"Romance"},
+  {t:"Le Mariage de ma Meilleure Amie",ep:64,b:"free",g:"Romance"},
+  {t:"Un Cœur à reconstruire",ep:66,b:"new",g:"Romance"}
+];
+const biblique = [
+  {t:"Esther, la Reine cachée",ep:60,b:"free",g:"Biblique"},
+  {t:"Joseph : du Puits au Palais",ep:84,b:"new",g:"Biblique"},
+  {t:"Ruth &amp; Boaz",ep:58,b:"free",g:"Biblique"},
+  {t:"David, le Berger devenu Roi",ep:90,b:"vip",g:"Biblique"},
+  {t:"Le Fils Prodigue (de nos jours)",ep:70,b:"new",g:"Parabole"},
+  {t:"Daniel dans la Fosse aux Lions",ep:62,b:"vip",g:"Biblique"}
+];
+const enfants = [
+  {t:"Léo et l'Arche des Animaux",ep:40,b:"free",g:"Kids"},
+  {t:"Mia et l'Étoile perdue",ep:36,b:"new",g:"Kids"},
+  {t:"Les Gardiens du Grand Jardin",ep:44,b:"free",g:"Kids"},
+  {t:"Tom, le Petit Berger",ep:38,b:"new",g:"Kids"},
+  {t:"L'École des Rêves",ep:42,b:"vip",g:"Kids"},
+  {t:"Nina et le Secret de la Forêt",ep:40,b:"free",g:"Kids"}
+];
+const archeo = [
+  {t:"Le Manuscrit oublié de Qumrân",ep:52,b:"new",g:"Archéologie"},
+  {t:"Sur les Traces de l'Arche",ep:60,b:"vip",g:"Archéologie"},
+  {t:"La Cité engloutie",ep:48,b:"free",g:"Archéologie"},
+  {t:"Le Tombeau perdu d'Égypte",ep:56,b:"new",g:"Archéologie"},
+  {t:"L'Énigme de Babylone",ep:50,b:"vip",g:"Archéologie"},
+  {t:"Le Trésor du Roi Salomon",ep:58,b:"new",g:"Archéologie"}
+];
+const noel = [
+  {t:"Le Miracle de la Rue des Lilas",ep:54,b:"new",g:"Noël"},
+  {t:"Coup de Foudre au Marché de Noël",ep:60,b:"free",g:"Noël"},
+  {t:"L'Inconnu du 24 Décembre",ep:56,b:"vip",g:"Noël"},
+  {t:"Le Chalet des Retrouvailles",ep:62,b:"new",g:"Noël"},
+  {t:"Une Lettre arrivée en Retard de 20 Ans",ep:58,b:"free",g:"Noël"},
+  {t:"Le Noël qui a tout changé",ep:64,b:"vip",g:"Noël"}
+];
+const contes = [
+  {t:"Le Royaume de Lumière",ep:66,b:"new",g:"Féérie"},
+  {t:"La Princesse et le Jardinier",ep:60,b:"free",g:"Féérie"},
+  {t:"L'Horloge Enchantée",ep:58,b:"vip",g:"Féérie"},
+  {t:"Le Bal de Minuit",ep:62,b:"new",g:"Féérie"},
+  {t:"La Rose Éternelle",ep:56,b:"free",g:"Féérie"},
+  {t:"Le Palais de Givre",ep:64,b:"vip",g:"Féérie"}
+];
+const cont = [
+  {t:"La Mariée qui voyait l'Avenir",ep:72,cur:12,pct:64},
+  {t:"Retour en 2016 : Ma Seconde Chance",ep:88,cur:34,pct:22},
+  {t:"L'Inconnu de mes Rêves",ep:66,cur:5,pct:88}
+];
+const genres = ["Tout","Histoires d'amour","Noël &amp; fêtes","Contes &amp; féérie","Visions &amp; révélations","Destin","Seconde chance","Voyage dans le temps","Mystère","Kids","Archéologie &amp; découvertes","Histoires vraies","Histoires bibliques","Légendes du monde","Famille"];
+
+/* ---------- RENDU ---------- */
+const bl = {new:"Nouveau",vip:"VIP",free:"Gratuit"};
+function cardHTML(d,i){
+  return `<div class="card" tabindex="0" role="button" onclick="openPlayer('${d.t.replace(/'/g,"\\'")}',${d.ep})" onkeydown="if(event.key==='Enter')this.click()">
+    <div class="poster" style="background:${cover(d.g,i,d.t)}">
+      <span class="badge ${d.b}">${bl[d.b]}</span>
+      <div class="play-ico"><span><svg class='ic icf' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.3v13.4L19.3 12z'/></svg></span></div>
+      <div class="p-title">${d.t}</div>
+    </div>
+    <div class="c-meta"><b>${d.g}</b>·<span>${d.ep} ép.</span></div>
+  </div>`;
+}
+document.getElementById("rowTrend").innerHTML = trend.map(cardHTML).join("");
+document.getElementById("rowNew").innerHTML = news.map((d,i)=>cardHTML(d,i+3)).join("");
+document.getElementById("rowRomance").innerHTML = romance.map((d,i)=>cardHTML(d,i+5)).join("");
+document.getElementById("rowNoel").innerHTML = noel.map((d,i)=>cardHTML(d,i+2)).join("");
+document.getElementById("rowContes").innerHTML = contes.map((d,i)=>cardHTML(d,i+6)).join("");
+document.getElementById("rowBiblique").innerHTML = biblique.map((d,i)=>cardHTML(d,i+4)).join("");
+document.getElementById("rowEnfants").innerHTML = enfants.map((d,i)=>cardHTML(d,i+3)).join("");
+document.getElementById("rowArcheo").innerHTML = archeo.map((d,i)=>cardHTML(d,i+1)).join("");
+
+document.getElementById("rowTop").innerHTML = trend.slice(0,10).map((d,i)=>`
+  <div class="top-card card" tabindex="0" role="button" onclick="openPlayer('${d.t.replace(/'/g,"\\'")}',${d.ep})" onkeydown="if(event.key==='Enter')this.click()">
+    <div class="top-num">${i+1}</div>
+    <div class="poster" style="background:${cover(d.g,i+2,d.t)}">
+      <div class="play-ico"><span><svg class='ic icf' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.3v13.4L19.3 12z'/></svg></span></div>
+      <div class="p-title">${d.t}</div>
+    </div>
+  </div>`).join("");
+
+document.getElementById("rowContinue").innerHTML = cont.map((d,i)=>`
+  <div class="cw-card card" tabindex="0" role="button" onclick="openPlayer('${d.t.replace(/'/g,"\\'")}',${d.ep},${d.cur})" onkeydown="if(event.key==='Enter')this.click()">
+    <div class="poster" style="background:${cover('',i+1,d.t)}">
+      <div class="play-ico"><span><svg class='ic icf' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.3v13.4L19.3 12z'/></svg></span></div>
+      <div class="p-title">${d.t}</div>
+      <div class="cw-ep">Épisode ${d.cur} / ${d.ep}</div>
+      <div class="cw-prog"><i style="width:${d.pct}%"></i></div>
+    </div>
+  </div>`).join("");
+
+document.getElementById("genreBar").innerHTML = genres.map((g,i)=>
+  `<button class="genre ${i===0?"on":""}" onclick="pickGenre(this)">${g}</button>`).join("");
+function pickGenre(el){
+  document.querySelectorAll(".genre").forEach(b=>b.classList.remove("on"));
+  el.classList.add("on");
+  toast("Filtre « "+el.textContent+" » — à connecter à ton catalogue");
+}
+
+/* ---------- PLAYER ---------- */
+let curTitle="",curTotal=0;
+function openPlayer(title,total,cur=1){
+  curTitle=title;curTotal=total;
+  document.getElementById("plTitle").textContent=title;
+  document.getElementById("plTitle2").textContent=title;
+  document.getElementById("plCount").textContent=total+" épisodes · Ép. 1–10 gratuits";
+  selectEp(cur);
+  const grid=document.getElementById("epGrid");
+  grid.innerHTML="";
+  for(let i=1;i<=Math.min(total,50);i++){
+    const b=document.createElement("button");
+    b.className="ep-btn"+(i===cur?" cur":"")+(i>10?" lock":"");
+    b.textContent=i;
+    b.onclick=()=>selectEp(i,b);
+    grid.appendChild(b);
+  }
+  document.getElementById("playerOverlay").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function selectEp(n,btn){
+  document.getElementById("plEp").textContent="ÉPISODE "+n+(n>10?" · VIP":"");
+  if(btn){
+    document.querySelectorAll(".ep-btn").forEach(b=>b.classList.remove("cur"));
+    btn.classList.add("cur");
+    if(n>10) toast("Épisode VIP — abonnement requis");
+  }
+}
+function closePlayer(){
+  document.getElementById("playerOverlay").classList.remove("open");
+  document.body.style.overflow="";
+}
+document.getElementById("playerOverlay").addEventListener("click",e=>{
+  if(e.target.id==="playerOverlay") closePlayer();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closePlayer()});
+
+/* ---------- DIVERS ---------- */
+let tmr;
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  clearTimeout(tmr);tmr=setTimeout(()=>t.classList.remove("show"),2600);
+}
+addEventListener("scroll",()=>{
+  document.getElementById("topbar").classList.toggle("scrolled",scrollY>40);
+});
+</script>
+</body>
+</html>
