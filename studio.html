@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HolyCity Studio — Espace créateurs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noir:#120D16;--noir-2:#1B141F;--noir-3:#251B2B;
+  --ivoire:#F2EDE4;--iv60:rgba(242,237,228,.6);--iv35:rgba(242,237,228,.35);
+  --or:#E8B54D;--or2:#B8862E;--rouge:#E43D5F;--vert:#5BBB7B;--bleu:#5E9BF5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--noir);color:var(--ivoire);font-family:'Outfit',sans-serif;min-height:100vh}
+::selection{background:var(--or);color:var(--noir)}
+.ic{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:inline-block;vertical-align:-0.18em;flex:0 0 auto}
+
+/* ---------- STRUCTURE ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px 26px;border-bottom:1px solid rgba(242,237,228,.08);
+  position:sticky;top:0;background:rgba(18,13,22,.97);z-index:50;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.emb{width:34px;height:34px;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(232,181,77,.45))}
+.brand b{font-family:'Marcellus',serif;font-weight:400;font-size:1.15rem}
+.brand b span{color:var(--or)}
+.brand .sub{font-size:.58rem;letter-spacing:.4em;color:var(--iv60);font-weight:600}
+.studio-chip{
+  font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--noir);background:linear-gradient(135deg,var(--or),var(--or2));
+  padding:5px 12px;border-radius:7px;
+}
+.userbox{display:flex;align-items:center;gap:12px}
+.userbox .av{width:38px;height:38px;border-radius:50%;border:2px solid var(--or);
+  background:linear-gradient(135deg,#3d2260,#4a1230);display:grid;place-items:center;
+  font-family:'Marcellus',serif;color:var(--or)}
+.userbox small{color:var(--iv35);display:block;font-size:.68rem}
+.layout{display:flex;min-height:calc(100vh - 67px)}
+
+/* sidebar */
+.side{
+  width:230px;flex:0 0 auto;padding:22px 14px;border-right:1px solid rgba(242,237,228,.07);
+}
+.snav{display:flex;flex-direction:column;gap:4px}
+.snav button{
+  display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;
+  background:none;border:none;color:var(--iv60);font-family:'Outfit',sans-serif;
+  font-size:.92rem;font-weight:600;cursor:pointer;text-align:left;width:100%;
+}
+.snav button:hover{background:rgba(242,237,228,.05);color:var(--ivoire)}
+.snav button.on{background:rgba(232,181,77,.12);color:var(--or)}
+.snav .sep{margin:16px 14px 8px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--iv35);font-weight:700}
+.main{flex:1;padding:28px 32px 60px;min-width:0;max-width:1060px}
+h1{font-family:'Marcellus',serif;font-weight:400;font-size:1.7rem;margin-bottom:6px}
+h1 span{color:var(--or)}
+.lead{color:var(--iv35);font-size:.9rem;margin-bottom:26px}
+.view{display:none}.view.on{display:block}
+
+/* ---------- COMPOSANTS ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:28px}
+.stat{
+  background:var(--noir-2);border:1px solid rgba(242,237,228,.07);border-radius:16px;padding:18px;
+}
+.stat .lbl{color:var(--iv35);font-size:.74rem;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.stat .lbl .ic{color:var(--or)}
+.stat .val{font-family:'Marcellus',serif;font-size:1.75rem}
+.stat .delta{font-size:.72rem;color:var(--vert);margin-top:4px}
+.panel{
+  background:var(--noir-2);border:1px solid rgba(242,237,228,.07);border-radius:18px;
+  padding:22px;margin-bottom:22px;
+}
+.panel h3{font-family:'Marcellus',serif;font-weight:400;font-size:1.12rem;margin-bottom:16px}
+.panel h3 span{color:var(--or)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th{color:var(--iv35);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;
+  font-weight:700;text-align:left;padding:0 10px 10px}
+td{padding:11px 10px;border-top:1px solid rgba(242,237,228,.06)}
+tr:hover td{background:rgba(242,237,228,.025)}
+.s-title{display:flex;align-items:center;gap:12px;font-family:'Marcellus',serif}
+.s-thumb{width:34px;height:48px;border-radius:7px;flex:0 0 auto;
+  background:linear-gradient(160deg,#3d2260,#1c0f2e 45%,#4a1230)}
+.chip{font-size:.66rem;font-weight:800;padding:4px 11px;border-radius:999px;letter-spacing:.04em;white-space:nowrap}
+.chip.live{background:rgba(91,187,123,.15);color:var(--vert);border:1px solid rgba(91,187,123,.4)}
+.chip.rev{background:rgba(94,155,245,.13);color:var(--bleu);border:1px solid rgba(94,155,245,.4)}
+.chip.draft{background:rgba(242,237,228,.08);color:var(--iv60);border:1px solid rgba(242,237,228,.2)}
+.chip.refus{background:rgba(228,61,95,.12);color:var(--rouge);border:1px solid rgba(228,61,95,.4)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;border:none;cursor:pointer;
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:.88rem;
+  padding:12px 22px;border-radius:12px;transition:transform .15s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(135deg,var(--or),var(--or2));color:var(--noir)}
+.btn.ghost{background:transparent;border:1px solid rgba(242,237,228,.25);color:var(--ivoire)}
+.btn.small{padding:8px 14px;font-size:.78rem;border-radius:9px}
+.btn.danger{background:transparent;border:1px solid rgba(228,61,95,.4);color:var(--rouge)}
+
+/* formulaire */
+label{display:block;font-size:.78rem;font-weight:700;color:var(--iv60);margin:0 0 7px}
+input[type=text],input[type=number],textarea,select{
+  width:100%;background:var(--noir-3);border:1px solid rgba(242,237,228,.12);
+  border-radius:11px;padding:12px 14px;color:var(--ivoire);
+  font-family:'Outfit',sans-serif;font-size:.92rem;margin-bottom:16px;
+}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--or)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.frow3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.upload{
+  border:1.5px dashed rgba(232,181,77,.4);border-radius:14px;padding:26px;text-align:center;
+  color:var(--iv60);font-size:.85rem;cursor:pointer;margin-bottom:16px;transition:background .2s;
+}
+.upload:hover{background:rgba(232,181,77,.05)}
+.upload b{color:var(--or)}
+.upload .ic{width:26px;height:26px;color:var(--or);display:block;margin:0 auto 8px}
+.poster-prev{
+  width:120px;aspect-ratio:9/14;border-radius:12px;object-fit:cover;display:none;margin:0 auto 10px;
+}
+.ep-file{
+  display:flex;align-items:center;gap:12px;background:var(--noir-3);
+  border:1px solid rgba(242,237,228,.08);border-radius:10px;padding:9px 13px;
+  font-size:.82rem;margin-bottom:7px;
+}
+.ep-file .num{color:var(--or);font-weight:800;width:30px}
+.ep-file .sz{margin-left:auto;color:var(--iv35);font-size:.72rem}
+.verite{
+  background:radial-gradient(ellipse 70% 130% at 50% 0%,rgba(232,181,77,.1),transparent 70%),var(--noir-2);
+  border:1px solid rgba(232,181,77,.3);
+}
+.verite .vq{font-size:.8rem;color:var(--iv60);margin-bottom:6px;font-weight:600}
+.verite .vq b{color:var(--or);margin-right:6px;font-family:'Marcellus',serif}
+.check{display:flex;gap:11px;align-items:flex-start;margin:14px 0 6px;font-size:.85rem;color:var(--iv60);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--or);margin-top:1px;flex:0 0 auto}
+.verse{
+  font-family:'Marcellus',serif;color:var(--or);font-size:.95rem;text-align:center;
+  padding:14px;border-top:1px solid rgba(232,181,77,.15);margin-top:18px;
+}
+.rules li{margin:0 0 12px 18px;color:var(--iv60);font-size:.9rem;line-height:1.55}
+.rules li::marker{color:var(--or)}
+.toast{
+  position:fixed;bottom:26px;left:50%;transform:translate(-50%,80px);
+  background:var(--noir-3);border:1px solid rgba(232,181,77,.4);color:var(--ivoire);
+  padding:12px 22px;border-radius:999px;font-size:.88rem;z-index:300;
+  transition:transform .3s;box-shadow:0 10px 40px rgba(0,0,0,.6);white-space:nowrap;
+}
+.toast.show{transform:translate(-50%,0)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--or);outline-offset:2px}
+@media(max-width:860px){
+  .side{width:64px;padding:18px 8px}
+  .snav button span.txt,.snav .sep{display:none}
+  .main{padding:22px 16px 50px}
+  .frow,.frow3{grid-template-columns:1fr}
+  th:nth-child(3),td:nth-child(3){display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg class="emb" viewBox="0 0 100 100"><circle cx="50" cy="42" r="18" fill="#E8B54D" opacity=".3"/><g stroke="#E8B54D" stroke-width="3.4" stroke-linecap="round" opacity=".75"><line x1="50" y1="60" x2="94.4" y2="48.1"/><line x1="50" y1="60" x2="87.7" y2="33.6"/><line x1="50" y1="60" x2="76.4" y2="22.3"/><line x1="50" y1="60" x2="61.9" y2="15.6"/><line x1="50" y1="60" x2="50" y2="14"/><line x1="50" y1="60" x2="38.1" y2="15.6"/><line x1="50" y1="60" x2="23.6" y2="22.3"/><line x1="50" y1="60" x2="12.3" y2="33.6"/><line x1="50" y1="60" x2="5.6" y2="48.1"/></g><polygon points="50,26 78,66 22,66" fill="#15101b" stroke="#E8B54D" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    <div><b>Holy<span>City</span></b><div class="sub">STUDIOS</div></div>
+    <span class="studio-chip">Studio · Espace créateurs</span>
+  </div>
+  <div class="userbox">
+    <div style="text-align:right"><div style="font-size:.88rem;font-weight:700">Marie K.</div><small>Créatrice partenaire</small></div>
+    <div class="av">M</div>
+  </div>
+</div>
+
+<div class="layout">
+  <nav class="side">
+    <div class="snav">
+      <button class="on" data-v="dash" onclick="go(this)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="9" rx="1.5"/><rect x="13" y="4" width="7" height="5" rx="1.5"/><rect x="13" y="11" width="7" height="9" rx="1.5"/><rect x="4" y="15" width="7" height="5" rx="1.5"/></svg><span class="txt">Tableau de bord</span></button>
+      <button data-v="series" onclick="go(this)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="5" width="13" height="16" rx="2"/><path d="M8 5V3.5M13 5V3.5M20 8v11a2 2 0 0 1-2 2"/></svg><span class="txt">Mes séries</span></button>
+      <button data-v="new" onclick="go(this)"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg><span class="txt">Nouvelle série</span></button>
+      <button data-v="eps" onclick="go(this)"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="13" rx="2"/><path d="M10 10.2l4 2.3-4 2.3z" fill="currentColor" stroke="none"/></svg><span class="txt">Épisodes</span></button>
+      <div class="sep">Qualité</div>
+      <button data-v="charte" onclick="go(this)"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.6l7 2.4v5c0 4.6-3 7.9-7 9.4-4-1.5-7-4.8-7-9.4v-5z"/><path d="M9 12l2.2 2.2L15.5 9.5"/></svg><span class="txt">Charte HolyCity</span></button>
+      <button data-v="rev" onclick="go(this)"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.8"/><path d="M12 7.8V12l2.8 1.6"/></svg><span class="txt">Révisions</span></button>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- TABLEAU DE BORD -->
+    <section class="view on" id="v-dash">
+      <h1>Bonjour <span>Marie</span></h1>
+      <p class="lead">Voici la vie de vos histoires cette semaine.</p>
+      <div class="cards">
+        <div class="stat"><div class="lbl"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="8.5" ry="5.5"/><circle cx="12" cy="12" r="2.3"/></svg>Vues (30 j)</div><div class="val">1,24 M</div><div class="delta">+18 % vs mois dernier</div></div>
+        <div class="stat"><div class="lbl"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8.3" r="3.6"/><path d="M5.5 19.5a6.5 6.5 0 0 1 13 0"/></svg>Abonnés à vos séries</div><div class="val">38 420</div><div class="delta">+2 130 cette semaine</div></div>
+        <div class="stat"><div class="lbl"><svg class="ic" viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>Taux de complétion</div><div class="val">71 %</div><div class="delta">+4 pts</div></div>
+        <div class="stat"><div class="lbl"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.8"/></svg>Revenus estimés</div><div class="val">2 840 €</div><div class="delta">Versement le 5 janvier</div></div>
+      </div>
+      <div class="panel">
+        <h3>Vos séries <span>les plus regardées</span></h3>
+        <table>
+          <thead><tr><th>Série</th><th>Statut</th><th>Épisodes</th><th>Vues 30 j</th><th>Complétion</th></tr></thead>
+          <tbody id="topTable"></tbody>
+        </table>
+      </div>
+      <div class="panel verite" style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+        <div>
+          <h3 style="margin-bottom:6px">Une nouvelle histoire <span>à raconter ?</span></h3>
+          <p style="color:var(--iv60);font-size:.86rem">Publiez une série qui tient en haleine… et qui laisse meilleur qu'avant.</p>
+        </div>
+        <button class="btn gold" onclick="goTo('new')">Créer une série</button>
+      </div>
+    </section>
+
+    <!-- MES SÉRIES -->
+    <section class="view" id="v-series">
+      <h1>Mes <span>séries</span></h1>
+      <p class="lead">Gérez vos histoires, leurs épisodes et leurs statuts.</p>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Série</th><th>Statut</th><th>Genre</th><th>Épisodes</th><th></th></tr></thead>
+          <tbody id="seriesTable"></tbody>
+        </table>
+      </div>
+      <button class="btn gold" onclick="goTo('new')">+ Nouvelle série</button>
+    </section>
+
+    <!-- NOUVELLE SÉRIE -->
+    <section class="view" id="v-new">
+      <h1>Nouvelle <span>série</span></h1>
+      <p class="lead">Les champs marqués * sont requis. Votre série passera en révision avant publication.</p>
+      <div class="frow" style="align-items:start">
+        <div class="panel">
+          <h3>Informations <span>de la série</span></h3>
+          <label>Titre *</label>
+          <input type="text" id="fTitre" placeholder="Ex. : La Promesse de l'Aube">
+          <label>Logline (une phrase qui donne envie) *</label>
+          <textarea id="fLog" placeholder="Ex. : Elle a promis de revenir avant Noël. Dix ans plus tard, une lettre arrive…"></textarea>
+          <div class="frow3">
+            <div><label>Genre *</label>
+            <select id="fGenre"><option>Histoires d'amour</option><option>Noël &amp; fêtes</option><option>Contes &amp; féérie</option><option>Visions &amp; révélations</option><option>Destin</option><option>Seconde chance</option><option>Mystère</option><option>Kids</option><option>Archéologie</option><option>Histoires bibliques</option><option>Histoires vraies</option><option>Famille</option></select></div>
+            <div><label>Nb d'épisodes *</label><input type="number" id="fNb" value="60" min="20" max="120"></div>
+            <div><label>Épisodes gratuits</label><input type="number" id="fFree" value="10" min="5" max="20"></div>
+          </div>
+          <label>Affiche (format 9:14, min 1080 px)</label>
+          <div class="upload" onclick="document.getElementById('fAff').click()">
+            <img class="poster-prev" id="affPrev" alt="">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 15V5M8.5 8.5L12 5l3.5 3.5"/><path d="M5 15v4h14v-4"/></svg>
+            <b>Choisir une image</b> ou glisser-déposer ici
+            <input type="file" id="fAff" accept="image/*" hidden onchange="prevAff(this)">
+          </div>
+        </div>
+        <div>
+          <div class="panel verite">
+            <h3>Fiche <span>vérité</span> *</h3>
+            <p style="color:var(--iv35);font-size:.76rem;margin-bottom:16px">Chaque série HolyCity suit le mouvement Mensonge → Révélation → Libération. Ces quatre réponses conditionnent la validation.</p>
+            <div class="vq"><b>1.</b> Quelle vérité est révélée ?</div>
+            <input type="text" id="fV1" placeholder="En une phrase">
+            <div class="vq"><b>2.</b> Qui est libéré à la fin, et de quoi ?</div>
+            <input type="text" id="fV2" placeholder="En une phrase">
+            <div class="vq"><b>3.</b> Qu'est-ce que le spectateur emporte ?</div>
+            <input type="text" id="fV3" placeholder="Espérance, courage, pardon…">
+            <label class="check"><input type="checkbox" id="fV4"><span><b>4.</b> Un parent serait à l'aise que son adolescent tombe sur cette série. Je confirme qu'elle respecte la charte (pas de contenu explicite, la vengeance n'est pas la victoire finale, la fin élève).</span></label>
+            <div class="verse">« Vous connaîtrez la vérité, et la vérité vous affranchira. »</div>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button class="btn ghost" onclick="saveDraft()">Enregistrer le brouillon</button>
+            <button class="btn gold" onclick="submitSerie()">Soumettre à la révision</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÉPISODES -->
+    <section class="view" id="v-eps">
+      <h1>Épisodes — <span id="epsTitle">Le Chalet des Retrouvailles</span></h1>
+      <p class="lead">Format vertical 9:16 · 60 à 90 secondes par épisode · un cliffhanger par épisode.</p>
+      <div class="frow" style="align-items:start">
+        <div class="panel">
+          <h3>Téléverser <span>des épisodes</span></h3>
+          <div class="upload" onclick="document.getElementById('fEps').click()">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 15V5M8.5 8.5L12 5l3.5 3.5"/><path d="M5 15v4h14v-4"/></svg>
+            <b>Choisir des vidéos</b> (MP4, 9:16, max 200 Mo chacune)<br>Elles seront numérotées dans l'ordre d'envoi.
+            <input type="file" id="fEps" accept="video/*" multiple hidden onchange="addEps(this)">
+          </div>
+          <div id="epList"></div>
+        </div>
+        <div class="panel">
+          <h3>Règles <span>du format</span></h3>
+          <ul class="rules">
+            <li>Chaque épisode contient une progression réelle, une émotion, un cliffhanger.</li>
+            <li>Le point de bascule payant (ép. 11) doit coïncider avec un sommet de tension.</li>
+            <li>Un nouveau spectateur qui tombe sur l'épisode 23 doit comprendre l'enjeu en 10 secondes.</li>
+            <li>Le dernier plan de la série est une image de vie : un visage apaisé, une porte qui s'ouvre, une lumière.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTE -->
+    <section class="view" id="v-charte">
+      <h1>La Charte <span>HolyCity</span></h1>
+      <p class="lead">Notre promesse : vous tenir en haleine, et vous laisser meilleur qu'avant.</p>
+      <div class="frow" style="align-items:start">
+        <div class="panel">
+          <h3>Ce que nous <span>racontons</span></h3>
+          <ul class="rules">
+            <li>Des émotions vraies et intenses : le manque, l'attente, la joie des retrouvailles.</li>
+            <li>La romance fidèle : regards, promesses, tendresse, l'amour qui se construit.</li>
+            <li>Le surnaturel lumineux : rêves, visions, signes, protections, miracles.</li>
+            <li>Le mal et l'injustice comme obstacles — jamais comme modèles — toujours vaincus.</li>
+            <li>La structure signature : <b style="color:var(--or)">Mensonge → Révélation → Libération</b>.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Ce que nous ne montrons <span>jamais</span></h3>
+          <ul class="rules">
+            <li>Scènes explicites ou nudité — la tension se joue dans l'attente.</li>
+            <li>La vengeance comme victoire finale.</li>
+            <li>La cruauté gratuite, l'humiliation complaisante.</li>
+            <li>L'occultisme présenté comme séduisant.</li>
+            <li>Le cynisme comme conclusion : une série ne finit jamais dans le désespoir.</li>
+          </ul>
+          <div class="verse">« Vous connaîtrez la vérité, et la vérité vous affranchira. »</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RÉVISIONS -->
+    <section class="view" id="v-rev">
+      <h1>Suivi des <span>révisions</span></h1>
+      <p class="lead">Chaque soumission est relue par l'équipe éditoriale sous 72 h.</p>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Série</th><th>Soumise le</th><th>Étape</th><th>Statut</th></tr></thead>
+          <tbody id="revTable"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- DONNÉES DÉMO ---------- */
+let SERIES=[
+ {t:"Le Chalet des Retrouvailles",st:"live",g:"Noël & fêtes",ep:62,vues:"612 k",comp:"74 %"},
+ {t:"Lettres à mon Futur Époux",st:"live",g:"Histoires d'amour",ep:68,vues:"458 k",comp:"69 %"},
+ {t:"La Promesse de l'Aube",st:"rev",g:"Seconde chance",ep:60,vues:"—",comp:"—"},
+ {t:"Nina et le Secret de la Forêt",st:"live",g:"Kids",ep:40,vues:"171 k",comp:"81 %"},
+ {t:"Le Café de Minuit",st:"draft",g:"Mystère",ep:0,vues:"—",comp:"—"}
+];
+let REVS=[
+ {t:"La Promesse de l'Aube",d:"4 déc. 2026",e:"Relecture éditoriale (2/3)",st:"rev"},
+ {t:"Le Chalet des Retrouvailles",d:"12 oct. 2026",e:"Publiée",st:"live"},
+ {t:"Mon Voisin l'Inconnu",d:"28 sept. 2026",e:"Fiche vérité incomplète — à retravailler",st:"refus"}
+];
+const CH={live:["live","En ligne"],rev:["rev","En révision"],draft:["draft","Brouillon"],refus:["refus","À retravailler"]};
+const chip=s=>`<span class="chip ${CH[s][0]}">${CH[s][1]}</span>`;
+
+function renderTables(){
+ document.getElementById("topTable").innerHTML=SERIES.filter(s=>s.st==="live").map(s=>
+  `<tr><td><div class="s-title"><div class="s-thumb"></div>${s.t}</div></td><td>${chip(s.st)}</td><td>${s.ep}</td><td>${s.vues}</td><td>${s.comp}</td></tr>`).join("");
+ document.getElementById("seriesTable").innerHTML=SERIES.map((s,i)=>
+  `<tr><td><div class="s-title"><div class="s-thumb"></div>${s.t}</div></td><td>${chip(s.st)}</td><td>${s.g}</td><td>${s.ep}</td>
+   <td style="text-align:right;white-space:nowrap">
+     <button class="btn ghost small" onclick="editEps('${s.t.replace(/'/g,"\\'")}')">Épisodes</button>
+   </td></tr>`).join("");
+ document.getElementById("revTable").innerHTML=REVS.map(r=>
+  `<tr><td><div class="s-title"><div class="s-thumb"></div>${r.t}</div></td><td>${r.d}</td><td>${r.e}</td><td>${chip(r.st)}</td></tr>`).join("");
+}
+renderTables();
+
+/* ---------- NAVIGATION ---------- */
+function go(btn){
+ document.querySelectorAll(".snav button").forEach(b=>b.classList.remove("on"));
+ btn.classList.add("on");
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));
+ document.getElementById("v-"+btn.dataset.v).classList.add("on");
+ window.scrollTo({top:0});
+}
+function goTo(v){go(document.querySelector(`.snav button[data-v=${v}]`))}
+function editEps(t){document.getElementById("epsTitle").textContent=t;goTo("eps")}
+
+/* ---------- NOUVELLE SÉRIE ---------- */
+function prevAff(inp){
+ const f=inp.files[0];if(!f)return;
+ const img=document.getElementById("affPrev");
+ img.src=URL.createObjectURL(f);img.style.display="block";
+ toast("Affiche ajoutée");
+}
+function ficheOK(){
+ return ["fV1","fV2","fV3"].every(id=>document.getElementById(id).value.trim().length>3)
+   && document.getElementById("fV4").checked;
+}
+function saveDraft(){
+ const t=document.getElementById("fTitre").value.trim();
+ if(!t){toast("Donnez d'abord un titre");return}
+ SERIES.push({t,st:"draft",g:document.getElementById("fGenre").value,ep:0,vues:"—",comp:"—"});
+ renderTables();goTo("series");toast("Brouillon enregistré");
+}
+function submitSerie(){
+ const t=document.getElementById("fTitre").value.trim();
+ const log=document.getElementById("fLog").value.trim();
+ if(!t||!log){toast("Titre et logline sont requis");return}
+ if(!ficheOK()){toast("Complétez la Fiche vérité (4 réponses) avant de soumettre");return}
+ SERIES.push({t,st:"rev",g:document.getElementById("fGenre").value,ep:0,vues:"—",comp:"—"});
+ REVS.unshift({t,d:"Aujourd'hui",e:"Reçue — file d'attente éditoriale",st:"rev"});
+ renderTables();goTo("rev");toast("Série soumise — réponse sous 72 h");
+}
+
+/* ---------- ÉPISODES ---------- */
+let epCount=0;
+function addEps(inp){
+ const list=document.getElementById("epList");
+ [...inp.files].forEach(f=>{
+   epCount++;
+   const d=document.createElement("div");
+   d.className="ep-file";
+   d.innerHTML=`<span class="num">${String(epCount).padStart(2,"0")}</span>
+     <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</span>
+     <span class="sz">${(f.size/1e6).toFixed(1)} Mo</span>`;
+   list.appendChild(d);
+ });
+ if(inp.files.length)toast(inp.files.length+" épisode(s) ajouté(s) — envoi simulé (démo)");
+ inp.value="";
+}
+
+/* ---------- TOAST ---------- */
+let tt;
+function toast(m){
+ const t=document.getElementById("toast");
+ t.textContent=m;t.classList.add("show");
+ clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2600);
+}
+</script>
+</body>
+</html>
