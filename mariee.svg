@@ -2,8 +2,8 @@
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
  <stop offset="0" stop-color="#1a0f2e"/>
- <stop offset=".45" stop-color="#3d2260"/>
- <stop offset=".78" stop-color="#5a2a52"/>
+ <stop offset=".45" stop-color="#2c2a5c"/>
+ <stop offset=".78" stop-color="#34406e"/>
  <stop offset="1" stop-color="#1c0f2e"/>
 </linearGradient>
 <radialGradient id="moon" cx=".5" cy=".5" r=".5">
@@ -42,16 +42,12 @@
 <!-- lune-halo avec horloge d'étoiles -->
 <circle cx="360" cy="190" r="150" fill="url(#glow)"/>
 <circle cx="360" cy="190" r="86" fill="url(#moon)"/>
-<g stroke="#F6E3B4" opacity=".8">
- <g fill="#F6E3B4" stroke="none">
-  <circle cx="360" cy="108" r="2.4"/><circle cx="401" cy="119" r="2"/><circle cx="431" cy="149" r="2"/>
-  <circle cx="442" cy="190" r="2.4"/><circle cx="431" cy="231" r="2"/><circle cx="401" cy="261" r="2"/>
-  <circle cx="360" cy="272" r="2.4"/><circle cx="319" cy="261" r="2"/><circle cx="289" cy="231" r="2"/>
-  <circle cx="278" cy="190" r="2.4"/><circle cx="289" cy="149" r="2"/><circle cx="319" cy="119" r="2"/>
- </g>
- <line x1="360" y1="190" x2="360" y2="136" stroke-width="2.6" stroke-linecap="round"/>
- <line x1="360" y1="190" x2="398" y2="212" stroke-width="2.2" stroke-linecap="round"/>
- <circle cx="360" cy="190" r="4" fill="#F6E3B4" stroke="none"/>
+<g stroke="#F6E3B4" stroke-linecap="round" opacity=".95">
+ <line x1="360" y1="96" x2="360" y2="284" stroke-width="3.4"/>
+ <line x1="266" y1="190" x2="454" y2="190" stroke-width="3.4"/>
+ <line x1="312" y1="142" x2="408" y2="238" stroke-width="2" opacity=".65"/>
+ <line x1="408" y1="142" x2="312" y2="238" stroke-width="2" opacity=".65"/>
+ <circle cx="360" cy="190" r="7" fill="#F6E3B4" stroke="none"/>
 </g>
 
 <!-- rayons -->
@@ -62,6 +58,7 @@
 
 <!-- collines du fond -->
 <path d="M0,620 Q110,575 220,608 T540,595 V840 H0 Z" fill="#241428" opacity=".75"/>
+<path d='M20,622 L33,570 L46,622 Z' fill='#140d20'/><path d='M24,593.4 L33,570 L42,593.4 Z' fill='#F2EDE4' opacity='.3'/><path d='M58,622 L71,576 L84,622 Z' fill='#140d20'/><path d='M62,596.7 L71,576 L80,596.7 Z' fill='#F2EDE4' opacity='.3'/><path d='M96,622 L109,568 L122,622 Z' fill='#140d20'/><path d='M100,592.3 L109,568 L118,592.3 Z' fill='#F2EDE4' opacity='.3'/><path d='M410,612 L423,550 L436,612 Z' fill='#140d20'/><path d='M414,577.9 L423,550 L432,577.9 Z' fill='#F2EDE4' opacity='.3'/><path d='M452,612 L465,569 L478,612 Z' fill='#140d20'/><path d='M456,588.35 L465,569 L474,588.35 Z' fill='#F2EDE4' opacity='.3'/><path d='M494,612 L507,568 L520,612 Z' fill='#140d20'/><path d='M498,587.8 L507,568 L516,587.8 Z' fill='#F2EDE4' opacity='.3'/><path d='M528,612 L541,553 L554,612 Z' fill='#140d20'/><path d='M532,579.55 L541,553 L550,579.55 Z' fill='#F2EDE4' opacity='.3'/>
 <rect y="520" width="540" height="200" fill="url(#mist)"/>
 
 <!-- voile porté par le vent -->
@@ -95,7 +92,9 @@
 
 <!-- sol -->
 <path d="M0,766 Q135,742 270,758 T540,752 V840 H0 Z" fill="#0d0912"/>
+<path d="M0,766 Q135,742 270,758 T540,752 l0,6 Q405,766 270,766 T0,774 Z" fill="#F2EDE4" opacity=".35"/>
 
+<g fill='#FFFFFF'><circle cx='0' cy='20' r='1.0' opacity='0.35'/><circle cx='97' cy='193' r='1.7' opacity='0.5'/><circle cx='194' cy='366' r='2.4' opacity='0.65'/><circle cx='291' cy='539' r='1.0' opacity='0.8'/><circle cx='388' cy='712' r='1.7' opacity='0.35'/><circle cx='485' cy='85' r='2.4' opacity='0.5'/><circle cx='42' cy='258' r='1.0' opacity='0.65'/><circle cx='139' cy='431' r='1.7' opacity='0.8'/><circle cx='236' cy='604' r='2.4' opacity='0.35'/><circle cx='333' cy='777' r='1.0' opacity='0.5'/><circle cx='430' cy='150' r='1.7' opacity='0.65'/><circle cx='527' cy='323' r='2.4' opacity='0.8'/><circle cx='84' cy='496' r='1.0' opacity='0.35'/><circle cx='181' cy='669' r='1.7' opacity='0.5'/><circle cx='278' cy='42' r='2.4' opacity='0.65'/><circle cx='375' cy='215' r='1.0' opacity='0.8'/><circle cx='472' cy='388' r='1.7' opacity='0.35'/><circle cx='29' cy='561' r='2.4' opacity='0.5'/><circle cx='126' cy='734' r='1.0' opacity='0.65'/><circle cx='223' cy='107' r='1.7' opacity='0.8'/><circle cx='320' cy='280' r='2.4' opacity='0.35'/><circle cx='417' cy='453' r='1.0' opacity='0.5'/><circle cx='514' cy='626' r='1.7' opacity='0.65'/><circle cx='71' cy='799' r='2.4' opacity='0.8'/><circle cx='168' cy='172' r='1.0' opacity='0.35'/><circle cx='265' cy='345' r='1.7' opacity='0.5'/><circle cx='362' cy='518' r='2.4' opacity='0.65'/><circle cx='459' cy='691' r='1.0' opacity='0.8'/><circle cx='16' cy='64' r='1.7' opacity='0.35'/><circle cx='113' cy='237' r='2.4' opacity='0.5'/><circle cx='210' cy='410' r='1.0' opacity='0.65'/><circle cx='307' cy='583' r='1.7' opacity='0.8'/><circle cx='404' cy='756' r='2.4' opacity='0.35'/><circle cx='501' cy='129' r='1.0' opacity='0.5'/><circle cx='58' cy='302' r='1.7' opacity='0.65'/><circle cx='155' cy='475' r='2.4' opacity='0.8'/><circle cx='252' cy='648' r='1.0' opacity='0.35'/><circle cx='349' cy='21' r='1.7' opacity='0.5'/><circle cx='446' cy='194' r='2.4' opacity='0.65'/><circle cx='3' cy='367' r='1.0' opacity='0.8'/><circle cx='100' cy='540' r='1.7' opacity='0.35'/><circle cx='197' cy='713' r='2.4' opacity='0.5'/><circle cx='294' cy='86' r='1.0' opacity='0.65'/><circle cx='391' cy='259' r='1.7' opacity='0.8'/><circle cx='488' cy='432' r='2.4' opacity='0.35'/><circle cx='45' cy='605' r='1.0' opacity='0.5'/></g>
 <rect width="540" height="840" fill="url(#vig)"/>
 <rect width="540" height="840" filter="url(#grain)"/>
 </svg>

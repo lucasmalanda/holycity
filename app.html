@@ -530,9 +530,9 @@ button:focus-visible{outline:2px solid var(--or);outline-offset:2px}
       <div class="hc-grad"></div>
       <span class="hc-badge">Série de la semaine</span>
       <div class="hc-bottom">
-        <div class="hc-eyebrow">Spécial Noël · Visions</div>
-        <div class="hc-title">La Mariée qui voyait l'Avenir</div>
-        <div class="hc-meta">72 épisodes · Romance & prémonitions · Ép. 1–10 gratuits</div>
+        <div class="hc-eyebrow">Spécial Noël · Romance</div>
+        <div class="hc-title">La Mariée de Noël</div>
+        <div class="hc-meta">72 épisodes · Romance de Noël · Ép. 1–10 gratuits</div>
         <div class="hc-cta">
           <button class="b-play" onclick="event.stopPropagation();openPlayer(H.hero)"><svg class='ic icf' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.3v13.4L19.3 12z'/></svg> Regarder</button>
           <button class="b-list" onclick="event.stopPropagation();toast('Ajouté à Ma liste')">+</button>
@@ -790,7 +790,7 @@ function sceneKey(g){
  return"mountains";
 }
 function cover(g,i,t){
- if(t==="La Mariée qui voyait l'Avenir")return "url('mariee.svg') center/cover no-repeat, "+grad(i);
+ if(t==="La Mariée de Noël")return "url('mariee.svg') center/cover no-repeat, "+grad(i);
  const c=G[i%G.length];
  const gl=(g||"").toLowerCase();
  const key=sceneKey(gl);
@@ -819,8 +819,8 @@ function cover(g,i,t){
 
 
 const H={
- hero:{t:"La Mariée qui voyait l'Avenir",ep:72,g:"Visions",i:0,
-   syn:"Clara rêve de scènes qui finissent toujours par arriver. La veille de son mariage, elle voit un drame frapper l'homme qu'elle aime…"},
+ hero:{t:"La Mariée de Noël",ep:72,g:"Visions",i:0,
+   syn:"Partie sans un mot la veille de son mariage, Clara revient dans son village enneigé à sept jours de Noël. Un miracle peut tout réparer…"},
  trend:[
   {t:"L'Inconnu de mes Rêves",ep:66,b:"vip",g:"Romance",i:1,syn:"Chaque nuit, le même visage. Un jour, il entre dans son café."},
   {t:"Retour en 2016 : Ma Seconde Chance",ep:88,b:"free",g:"Destin",i:2,syn:"Elle se réveille dix ans plus tôt, avec tous ses souvenirs."},
@@ -853,7 +853,7 @@ const H={
   {t:"Tom, le Petit Berger",ep:38,b:"new",g:"Kids",i:4,syn:"Le plus petit berger a le plus grand courage."},
   {t:"Nina et le Secret de la Forêt",ep:40,b:"free",g:"Kids",i:2,syn:"La forêt parle… à ceux qui savent écouter."}],
  cont:[
-  {t:"La Mariée qui voyait l'Avenir",ep:72,cur:12,pct:64,i:0},
+  {t:"La Mariée de Noël",ep:72,cur:12,pct:64,i:0},
   {t:"Retour en 2016 : Ma Seconde Chance",ep:88,cur:34,pct:22,i:2},
   {t:"L'Inconnu de mes Rêves",ep:66,cur:5,pct:88,i:1}]
 };

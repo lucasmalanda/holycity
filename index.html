@@ -395,30 +395,30 @@ button:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(-
   <div class="hero-bg" aria-hidden="true"></div>
   <div>
     <div class="hero-eyebrow">Série de la semaine</div>
-    <h2>La Mariée qui <em>voyait</em> l'Avenir</h2>
-    <p class="pitch">Depuis l'enfance, Clara rêve de scènes qui finissent toujours par arriver. La veille de son mariage, elle voit un drame frapper l'homme qu'elle aime… Elle a 7 jours pour changer le futur. 72 épisodes d'une minute. Impossible de s'arrêter.</p>
+    <h2>La Mariée <em>de Noël</em></h2>
+    <p class="pitch">Partie sans un mot la veille de son mariage, Clara revient dans son village enneigé une semaine avant Noël. Sept jours pour réparer le passé, raviver une promesse… et croire au miracle. 72 épisodes d'une minute. Impossible de s'arrêter.</p>
     <div class="hero-meta">
       <span class="tag hot">Spécial Noël</span>
       <span class="tag">72 épisodes</span>
-      <span class="tag">Romance · Visions</span>
+      <span class="tag">Romance · Noël</span>
       <span class="tag">Ép. 1–10 gratuits</span>
     </div>
     <div class="hero-cta">
-      <button class="btn-play" onclick="openPlayer('La Mariée qui voyait l\'Avenir', 72)"><svg class='ic icf' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.3v13.4L19.3 12z'/></svg> Regarder — Ép. 1</button>
+      <button class="btn-play" onclick="openPlayer('La Mariée de Noël', 72)"><svg class='ic icf' viewBox='0 0 24 24' aria-hidden='true'><path d='M8 5.3v13.4L19.3 12z'/></svg> Regarder — Ép. 1</button>
       <button class="btn-ghost" onclick="toast('Ajouté à Ma liste')">+ Ma liste</button>
     </div>
   </div>
   <div class="hero-visual" aria-hidden="true">
     <div class="halo-ring"></div>
     <div class="halo-ring r2"></div>
-    <div class="phone" onclick="openPlayer('La Mariée qui voyait l\'Avenir', 72)">
+    <div class="phone" onclick="openPlayer('La Mariée de Noël', 72)">
       <div class="phone-heart">
         <div><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 19.3C7.2 15.5 4.8 12.7 4.8 9.8 4.8 7.6 6.4 6.2 8.3 6.2c1.4 0 2.8.8 3.7 2.1.9-1.3 2.3-2.1 3.7-2.1 1.9 0 3.5 1.4 3.5 3.6 0 2.9-2.4 5.7-7.2 9.5z'/></svg><small>128k</small></div>
         <div><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M5 5.5h14c.8 0 1.5.7 1.5 1.5v7c0 .8-.7 1.5-1.5 1.5h-8.2L7 19.2v-3.7H5c-.8 0-1.5-.7-1.5-1.5V7c0-.8.7-1.5 1.5-1.5z'/></svg><small>4,2k</small></div>
         <div><svg class='ic' viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5h10V20l-5-3.6L7 20z'/></svg><small>36k</small></div>
       </div>
       <div class="phone-content">
-        <div class="phone-title">La Mariée qui voyait l'Avenir</div>
+        <div class="phone-title">La Mariée de Noël</div>
         <div class="phone-ep">ÉPISODE 12 / 72</div>
         <div class="phone-bar"><i></i></div>
       </div>
@@ -645,7 +645,7 @@ function sceneKey(g){
  return"mountains";
 }
 function cover(g,i,t){
- if(t==="La Mariée qui voyait l'Avenir")return "url('mariee.svg') center/cover no-repeat, "+grad(i);
+ if(t==="La Mariée de Noël")return "url('mariee.svg') center/cover no-repeat, "+grad(i);
  const c=G[i%G.length];
  const gl=(g||"").toLowerCase();
  const key=sceneKey(gl);
@@ -674,7 +674,7 @@ function cover(g,i,t){
 
 
 const trend = [
-  {t:"La Mariée qui voyait l'Avenir",ep:72,b:"new",g:"Visions"},
+  {t:"La Mariée de Noël",ep:72,b:"new",g:"Noël"},
   {t:"L'Inconnu de mes Rêves",ep:66,b:"vip",g:"Romance"},
   {t:"Retour en 2016 : Ma Seconde Chance",ep:88,b:"free",g:"Destin"},
   {t:"Le Jour où j'ai vu ma Vie entière",ep:60,b:"new",g:"Révélation"},
@@ -741,7 +741,7 @@ const contes = [
   {t:"Le Palais de Givre",ep:64,b:"vip",g:"Féérie"}
 ];
 const cont = [
-  {t:"La Mariée qui voyait l'Avenir",ep:72,cur:12,pct:64},
+  {t:"La Mariée de Noël",ep:72,cur:12,pct:64},
   {t:"Retour en 2016 : Ma Seconde Chance",ep:88,cur:34,pct:22},
   {t:"L'Inconnu de mes Rêves",ep:66,cur:5,pct:88}
 ];
