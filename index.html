@@ -144,7 +144,7 @@ nav a.active::after{
 @media(prefers-reduced-motion:reduce){.halo-ring{animation:none}}
 .phone{
   width:240px;aspect-ratio:9/19;border-radius:32px;
-  background:linear-gradient(160deg,#3d2260 0%,#1c0f2e 40%,#4a1230 100%);
+  background:url('mariee.svg') center/cover no-repeat,linear-gradient(160deg,#3d2260 0%,#1c0f2e 40%,#4a1230 100%);
   border:6px solid #000;position:relative;overflow:hidden;
   box-shadow:0 30px 80px rgba(0,0,0,.7);
   cursor:pointer;transition:transform .3s;
@@ -645,6 +645,7 @@ function sceneKey(g){
  return"mountains";
 }
 function cover(g,i,t){
+ if(t==="La Mariée qui voyait l'Avenir")return "url('mariee.svg') center/cover no-repeat, "+grad(i);
  const c=G[i%G.length];
  const gl=(g||"").toLowerCase();
  const key=sceneKey(gl);

@@ -70,7 +70,7 @@ body{
 .hero-card{
   margin:6px 18px 20px;border-radius:20px;overflow:hidden;position:relative;
   aspect-ratio:9/11;cursor:pointer;
-  background:linear-gradient(160deg,#3d2260,#1c0f2e 45%,#4a1230);
+  background:url('mariee.svg') center/cover no-repeat,linear-gradient(160deg,#3d2260,#1c0f2e 45%,#4a1230);
   box-shadow:0 16px 40px rgba(0,0,0,.5);
 }
 .hero-card .hc-grad{position:absolute;inset:0;
@@ -790,6 +790,7 @@ function sceneKey(g){
  return"mountains";
 }
 function cover(g,i,t){
+ if(t==="La Mariée qui voyait l'Avenir")return "url('mariee.svg') center/cover no-repeat, "+grad(i);
  const c=G[i%G.length];
  const gl=(g||"").toLowerCase();
  const key=sceneKey(gl);

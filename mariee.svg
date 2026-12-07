@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 840">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+ <stop offset="0" stop-color="#1a0f2e"/>
+ <stop offset=".45" stop-color="#3d2260"/>
+ <stop offset=".78" stop-color="#5a2a52"/>
+ <stop offset="1" stop-color="#1c0f2e"/>
+</linearGradient>
+<radialGradient id="moon" cx=".5" cy=".5" r=".5">
+ <stop offset="0" stop-color="#F6E3B4"/>
+ <stop offset=".55" stop-color="#E8B54D" stop-opacity=".85"/>
+ <stop offset="1" stop-color="#E8B54D" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5">
+ <stop offset="0" stop-color="#E8B54D" stop-opacity=".45"/>
+ <stop offset="1" stop-color="#E8B54D" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="mist" x1="0" y1="1" x2="0" y2="0">
+ <stop offset="0" stop-color="#F2EDE4" stop-opacity=".16"/>
+ <stop offset="1" stop-color="#F2EDE4" stop-opacity="0"/>
+</linearGradient>
+<radialGradient id="vig" cx=".5" cy=".42" r=".8">
+ <stop offset=".55" stop-color="#0b0810" stop-opacity="0"/>
+ <stop offset="1" stop-color="#0b0810" stop-opacity=".65"/>
+</radialGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.045 0"/></filter>
+<filter id="soft"><feGaussianBlur stdDeviation="2"/></filter>
+</defs>
+
+<rect width="540" height="840" fill="url(#sky)"/>
+
+<!-- étoiles -->
+<g fill="#F2EDE4">
+ <circle cx="60" cy="90" r="1.8" opacity=".8"/><circle cx="150" cy="56" r="1.3" opacity=".6"/>
+ <circle cx="240" cy="110" r="1.6" opacity=".7"/><circle cx="330" cy="70" r="1.2" opacity=".55"/>
+ <circle cx="470" cy="100" r="1.7" opacity=".75"/><circle cx="500" cy="210" r="1.3" opacity=".6"/>
+ <circle cx="40" cy="240" r="1.4" opacity=".6"/><circle cx="100" cy="170" r="1.1" opacity=".5"/>
+ <circle cx="430" cy="50" r="1.4" opacity=".6"/><circle cx="200" cy="40" r="1.2" opacity=".5"/>
+ <circle cx="90" cy="360" r="1.5" opacity=".55"/><circle cx="480" cy="330" r="1.4" opacity=".5"/>
+</g>
+
+<!-- lune-halo avec horloge d'étoiles -->
+<circle cx="360" cy="190" r="150" fill="url(#glow)"/>
+<circle cx="360" cy="190" r="86" fill="url(#moon)"/>
+<g stroke="#F6E3B4" opacity=".8">
+ <g fill="#F6E3B4" stroke="none">
+  <circle cx="360" cy="108" r="2.4"/><circle cx="401" cy="119" r="2"/><circle cx="431" cy="149" r="2"/>
+  <circle cx="442" cy="190" r="2.4"/><circle cx="431" cy="231" r="2"/><circle cx="401" cy="261" r="2"/>
+  <circle cx="360" cy="272" r="2.4"/><circle cx="319" cy="261" r="2"/><circle cx="289" cy="231" r="2"/>
+  <circle cx="278" cy="190" r="2.4"/><circle cx="289" cy="149" r="2"/><circle cx="319" cy="119" r="2"/>
+ </g>
+ <line x1="360" y1="190" x2="360" y2="136" stroke-width="2.6" stroke-linecap="round"/>
+ <line x1="360" y1="190" x2="398" y2="212" stroke-width="2.2" stroke-linecap="round"/>
+ <circle cx="360" cy="190" r="4" fill="#F6E3B4" stroke="none"/>
+</g>
+
+<!-- rayons -->
+<g stroke="#E8B54D" stroke-width="8" opacity=".10" stroke-linecap="round">
+ <line x1="360" y1="200" x2="150" y2="840"/><line x1="360" y1="200" x2="260" y2="840"/>
+ <line x1="360" y1="200" x2="370" y2="840"/><line x1="360" y1="200" x2="480" y2="840"/>
+</g>
+
+<!-- collines du fond -->
+<path d="M0,620 Q110,575 220,608 T540,595 V840 H0 Z" fill="#241428" opacity=".75"/>
+<rect y="520" width="540" height="200" fill="url(#mist)"/>
+
+<!-- voile porté par le vent -->
+<g filter="url(#soft)">
+<path d="M262,420 C308,400 362,416 396,462 C426,502 436,558 424,614
+         C414,578 398,542 374,514 C348,484 314,466 282,462
+         C268,450 260,434 262,420 Z" fill="#F2EDE4" opacity=".16"/>
+<path d="M268,436 C296,430 324,440 344,462 C362,482 372,510 370,540
+         C360,516 344,494 322,480 C306,470 288,464 274,464
+         C266,454 264,444 268,436 Z" fill="#F2EDE4" opacity=".12"/>
+</g>
+
+<!-- mariée (silhouette) -->
+<g fill="#120D16">
+ <ellipse cx="271" cy="432" rx="16" ry="19"/>
+ <circle cx="287" cy="441" r="9"/>
+ <path d="M271,449
+          C259,455 254,468 253,486
+          C252,508 250,522 243,534
+          C230,556 214,608 205,668
+          C199,710 194,740 188,762
+          L188,766 L380,766
+          C366,736 356,700 348,660
+          C340,618 330,570 304,538
+          C294,526 290,510 289,488
+          C288,468 283,455 271,449 Z"/>
+</g>
+<!-- traîne -->
+<path d="M188,766 C150,766 110,760 84,748 C130,722 170,706 205,700 L196,740 Z" fill="#120D16" opacity=".92"/>
+<path d="M380,766 C416,764 452,756 476,746 C436,722 400,708 362,702 L372,742 Z" fill="#120D16" opacity=".92"/>
+
+<!-- sol -->
+<path d="M0,766 Q135,742 270,758 T540,752 V840 H0 Z" fill="#0d0912"/>
+
+<rect width="540" height="840" fill="url(#vig)"/>
+<rect width="540" height="840" filter="url(#grain)"/>
+</svg>
